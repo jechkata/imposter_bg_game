@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1115">
+  <title>Импостър: Българско издание</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="topbar__mark" aria-hidden="true"></span>
+        <h1 class="topbar__title">Импостър</h1>
+      </div>
+      <div class="topbar__actions">
+        <span class="round-pill" id="header-round-badge" hidden>Рунд 1</span>
+        <button type="button" class="icon-btn" id="btn-open-scores" aria-label="Класиране и точки">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+            <path d="M4 22h16"/>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-open-rules" aria-label="Правила на играта">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="screens">
+      <!-- 1. SETUP SCREEN -->
+      <section class="screen screen--active" id="screen-setup" aria-label="Настройки на играта">
+        <div class="screen__scroll">
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Играчи</h2>
+              <span class="panel__meta" id="player-count-label">4 / 15</span>
+            </div>
+            <form class="add-player-form" id="add-player-form">
+              <input
+                type="text"
+                id="input-player-name"
+                class="text-input"
+                placeholder="Име на играч..."
+                maxlength="22"
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn--secondary" id="btn-add-player">Добави</button>
+            </form>
+            <p class="field-error" id="player-error" role="alert" hidden></p>
+            <ul class="player-list" id="player-list"></ul>
+          </div>
+
+          <div class="panel">
+            <div class="setting-row">
+              <div class="setting-row__info">
+                <h2 class="panel__title">Импостъри</h2>
+                <p class="setting-row__sub" id="imposter-hint-sub">Колко играчи не знаят думата</p>
+              </div>
+              <div class="segmented" id="imposter-selector" role="group" aria-label="Брой импостъри">
+                <button type="button" class="segmented__btn" data-imposters="1">1</button>
+                <button type="button" class="segmented__btn" data-imposters="2">2</button>
+                <button type="button" class="segmented__btn" data-imposters="3">3</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="setting-row">
+              <div class="setting-row__info">
+                <h2 class="panel__title">Таймер</h2>
+                <p class="setting-row__sub" id="timer-value-label">4 минути</p>
+              </div>
+              <div class="timer-stepper">
+                <button type="button" class="stepper-btn" id="btn-timer-dec" aria-label="Намали времето">−</button>
+                <button type="button" class="stepper-pill" id="btn-timer-unlimited">Безкраен</button>
+                <button type="button" class="stepper-btn" id="btn-timer-inc" aria-label="Увеличи времето">+</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="setting-row">
+              <div class="setting-row__info">
+                <h2 class="panel__title">Подсказка за импостъра</h2>
+                <p class="setting-row__sub">Косвена дума вместо празна карта</p>
+              </div>
+              <div class="segmented" id="hint-toggle" role="group" aria-label="Подсказка за импостъра">
+                <button type="button" class="segmented__btn" data-hint="on">ВКЛ</button>
+                <button type="button" class="segmented__btn" data-hint="off">ИЗКЛ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Категории</h2>
+              <div class="panel__head-actions">
+                <button type="button" class="text-btn" id="btn-cats-all">Всички</button>
+                <button type="button" class="text-btn" id="btn-cats-none">Изчисти</button>
+              </div>
+            </div>
+            <div class="category-pills" id="category-pills"></div>
+            <p class="field-error" id="category-error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="screen__footer">
+          <button type="button" class="btn btn--primary btn--full" id="btn-start-round">
+            Започни рунда
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. PRESS-AND-HOLD ROLE REVEAL SCREEN -->
+      <section class="screen" id="screen-reveal" aria-label="Раздаване на роли">
+        <div class="reveal-bar">
+          <span class="reveal-bar__progress" id="reveal-progress-text">Играч 1 от 4</span>
+          <button type="button" class="btn btn--ghost-sm" id="btn-reroll-word">
+            Смени думата
+          </button>
+        </div>
+
+        <div class="reveal-stage">
+          <div class="reveal-prompt">
+            <span class="reveal-prompt__label">Подай телефона на</span>
+            <h2 class="reveal-prompt__name" id="reveal-player-name">Иван</h2>
+          </div>
+
+          <div
+            class="hold-card"
+            id="hold-card"
+            role="button"
+            tabindex="0"
+            aria-label="Задръж 0.6 секунди, за да видиш ролята си"
+          >
+            <div class="hold-card__inner">
+              <!-- Face Down -->
+              <div class="hold-card__face hold-card__face--back">
+                <div class="hold-ring" aria-hidden="true">
+                  <svg class="hold-ring__svg" viewBox="0 0 88 88">
+                    <circle class="hold-ring__track" cx="44" cy="44" r="38"/>
+                    <circle class="hold-ring__fill" id="hold-ring-fill" cx="44" cy="44" r="38"/>
+                  </svg>
+                  <svg class="hold-ring__icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                    <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                    <path d="M2 12a10 10 0 0 1 18-6"/>
+                    <path d="M2 16h.01"/>
+                    <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                    <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                    <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                  </svg>
+                </div>
+                <p class="hold-card__instruction" id="hold-instruction-text">
+                  Задръж 0.6 сек, за да видиш ролята
+                </p>
+                <span class="hold-card__status" id="hold-seen-badge" hidden>Прегледано</span>
+              </div>
+
+              <!-- Face Up (Bone Card) -->
+              <div class="hold-card__face hold-card__face--front" id="hold-card-front">
+                <span class="role-badge" id="card-role-badge">Гражданин</span>
+                <span class="card-category" id="card-category-label">Кухня</span>
+                <div class="card-secret" id="card-secret-word">Баничка</div>
+                <div class="card-extra" id="card-extra-info"></div>
+                <span class="card-release-note">Пусни екрана, за да скриеш картата</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen__footer">
+          <button type="button" class="btn btn--primary btn--full" id="btn-confirm-reveal" disabled>
+            Потвърди и предай нататък
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. RANDOMIZED STARTER ('НАЧАЛО') SCREEN -->
+      <section class="screen" id="screen-starter" aria-label="Начало на дискусията">
+        <div class="center-stage">
+          <span class="stage-tag">Начало</span>
+          <h2 class="starter-heading">Пръв говори</h2>
+          <div class="starter-card">
+            <span class="starter-card__name" id="starter-player-name">Мария</span>
+            <span class="starter-card__cat" id="starter-category-name">Категория: Кухня</span>
+          </div>
+        </div>
+
+        <div class="screen__footer">
+          <button type="button" class="btn btn--primary btn--full" id="btn-start-timer">
+            Пусни таймера
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. DISCUSSION & TIMER SCREEN -->
+      <section class="screen" id="screen-timer" aria-label="Дискусия и таймер">
+        <div class="timer-meta">
+          <span class="timer-meta__item" id="timer-starter-badge">Започва: Мария</span>
+          <span class="timer-meta__item" id="timer-category-badge">Кухня</span>
+        </div>
+
+        <div class="center-stage">
+          <div class="timer-clock" id="timer-display">04:00</div>
+          <p class="timer-status" id="timer-status-text">Време за обсъждане</p>
+
+          <div class="timer-controls">
+            <button type="button" class="btn btn--secondary" id="btn-timer-pause">Пауза</button>
+            <button type="button" class="btn btn--secondary" id="btn-timer-plus">+1 мин</button>
+            <button type="button" class="btn btn--secondary" id="btn-audio-toggle">Звук: ВКЛ</button>
+          </div>
+        </div>
+
+        <div class="screen__footer">
+          <button type="button" class="btn btn--primary btn--full" id="btn-go-vote">
+            Към гласуването
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. VOTING SCREEN -->
+      <section class="screen" id="screen-vote" aria-label="Гласуване">
+        <div class="screen__scroll">
+          <div class="vote-header">
+            <h2 class="vote-header__title">Кой е импостърът?</h2>
+            <p class="vote-header__sub" id="vote-tally-summary">Гласувайте за заподозрян играч</p>
+          </div>
+
+          <div class="alert-banner" id="vote-tie-banner" role="alert" hidden>
+            Равенство в гласовете! Разпределете гласовете отново.
+          </div>
+
+          <ul class="vote-list" id="vote-list"></ul>
+        </div>
+
+        <div class="screen__footer screen__footer--split">
+          <button type="button" class="btn btn--secondary" id="btn-vote-reset">Нулирай</button>
+          <button type="button" class="btn btn--primary" id="btn-vote-confirm" disabled>
+            Потвърди вота
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. 'ПОСЛЕДЕН ШАНС' STEAL SCREEN -->
+      <section class="screen" id="screen-steal" aria-label="Последен шанс за импостъра">
+        <div class="screen__scroll">
+          <div class="steal-hero">
+            <span class="role-badge role-badge--imposter">Последен шанс</span>
+            <h2 class="steal-hero__title" id="steal-accused-title">Иван е разкрит!</h2>
+            <p class="steal-hero__sub">
+              Ако познае тайната дума от категория <strong id="steal-category-name">Кухня</strong>, открадва победата.
+            </p>
+          </div>
+
+          <div class="steal-grid" id="steal-options-grid"></div>
+        </div>
+
+        <div class="screen__footer">
+          <button type="button" class="btn btn--crimson btn--full" id="btn-steal-confirm" disabled>
+            Потвърди избора
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. RESULTS & CUMULATIVE SCOREBOARD SCREEN -->
+      <section class="screen" id="screen-results" aria-label="Резултати от рунда">
+        <div class="screen__scroll">
+          <div class="result-banner" id="result-banner">
+            <span class="role-badge" id="result-winner-badge">Гражданите печелят</span>
+            <h2 class="result-banner__title" id="result-headline">Импостърът беше заловен</h2>
+            <p class="result-banner__detail" id="result-detail"></p>
+          </div>
+
+          <div class="result-reveal-box">
+            <div class="result-fact">
+              <span class="result-fact__label">Тайна дума</span>
+              <strong class="result-fact__value" id="result-secret-word">Баничка</strong>
+            </div>
+            <div class="result-fact">
+              <span class="result-fact__label">Импостър</span>
+              <strong class="result-fact__value result-fact__value--crimson" id="result-imposters">Иван</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Класиране</h2>
+              <span class="panel__meta">Общо точки</span>
+            </div>
+            <ul class="score-list" id="result-score-list"></ul>
+          </div>
+        </div>
+
+        <div class="screen__footer screen__footer--split">
+          <button type="button" class="btn btn--secondary" id="btn-back-setup">Настройки</button>
+          <button type="button" class="btn btn--primary" id="btn-next-round">Нов рунд</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: SCOREBOARD & WORD POOL -->
+  <div class="modal-backdrop" id="modal-scores" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-scores-title">
+      <div class="modal__head">
+        <h2 class="modal__title" id="modal-scores-title">Класиране и думи</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-scores" aria-label="Затвори">✕</button>
+      </div>
+      <div class="modal__body">
+        <ul class="score-list" id="modal-score-list"></ul>
+        <div class="divider"></div>
+        <p class="modal__stat" id="modal-pool-stat">Изиграни думи: 0</p>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--secondary" id="btn-reset-scores">Нулирай точки</button>
+        <button type="button" class="btn btn--secondary" id="btn-reset-words">Нулирай думи</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RULES -->
+  <div class="modal-backdrop" id="modal-rules" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-rules-title">
+      <div class="modal__head">
+        <h2 class="modal__title" id="modal-rules-title">Как се играе</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-rules" aria-label="Затвори">✕</button>
+      </div>
+      <div class="modal__body rules-copy">
+        <p><strong>1. Раздаване:</strong> Подавайте телефона в кръг. Всеки играч задържа картата за 0.6 сек, за да види ролята си тайно.</p>
+        <p><strong>2. Роли:</strong> Гражданите виждат тайната дума. Импостърът вижда само категорията (и косвена подсказка, ако е включена).</p>
+        <p><strong>3. Дискусия:</strong> Избраният на случаен принцип играч започва пръв. Всеки казва по една асоциация с думата, без да я издава директно.</p>
+        <p><strong>4. Гласуване и Последен шанс:</strong> Гласувайте за импостъра. Ако го хванете, той има право на един опит да познае думата от 6 варианта и да открадне победата.</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
