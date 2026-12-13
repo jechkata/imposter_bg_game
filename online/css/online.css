@@ -1,0 +1,218 @@
+/* Online mode extensions on top of ../css/styles.css */
+
+.mode-link {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--card-bone);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mode-link:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface);
+}
+
+.entry-hero {
+  padding: 8px 0 4px;
+}
+
+.entry-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.entry-hero__sub {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.join-row {
+  display: flex;
+  gap: 8px;
+}
+
+.code-input {
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+/* Room Code Card */
+.room-banner {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.room-banner__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.room-banner__label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.room-banner__code {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+  color: var(--card-bone);
+}
+
+.room-banner__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lobby-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-slate);
+  border: 1px solid var(--border-subtle);
+}
+
+.lobby-player__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.host-tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: var(--civilian-emerald-dim);
+  color: var(--civilian-emerald);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ready-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+}
+
+.ready-dot--on {
+  background-color: var(--civilian-emerald);
+}
+
+.lobby-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.waiting-box {
+  padding: 18px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* Private Role Card (Online) */
+.online-role-card {
+  width: 100%;
+  max-width: 340px;
+  min-height: 270px;
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  background-color: var(--card-bone);
+  color: var(--ink-dark);
+  border: 2px solid var(--card-bone);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 12px;
+}
+
+.online-role-card--hidden {
+  background-color: var(--bg-surface);
+  color: var(--ink-muted);
+  border-color: var(--border-strong);
+  justify-content: center;
+}
+
+.online-role-card--imposter {
+  border-color: var(--signal-crimson);
+}
+
+.online-role-card--civilian {
+  border-color: var(--civilian-emerald);
+}
+
+/* Vote button cards for individual online voting */
+.vote-choice {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.vote-choice--selected {
+  background-color: var(--card-bone);
+  color: var(--ink-dark);
+  border-color: var(--signal-crimson);
+}
+
+.vote-choice:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status-banner {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}

@@ -135,6 +135,27 @@ input:focus-visible,
   color: var(--ink-muted);
 }
 
+.mode-link {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--card-bone);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mode-link:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface);
+}
+
 .icon-btn {
   min-width: var(--touch-min);
   min-height: var(--touch-min);
