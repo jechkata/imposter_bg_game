@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="bg" data-type="software" data-site-kind="gaming">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0c0f14" />
+  <title>Импостър БГ</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #141923;
+      --surface-2: #1b2230;
+      --surface-hover: #222b3c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f3f5f8;
+      --ink-muted: #8e9aaf;
+      --ink-dim: #5c667a;
+      --accent: #10b981;
+      --accent-ink: #042117;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ghost-btn {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ghost-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    /* Surfaces */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .tag.ok {
+      background: var(--accent-soft);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .tag.warn {
+      background: var(--warn-soft);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+
+    .tag.bad {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.32);
+    }
+
+    /* Inputs & Buttons */
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .field {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #1f1302;
+    }
+
+    .btn-muted {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-lg {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 15.5px;
+      border-radius: 12px;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Players */
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .player-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .player-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .player-edit {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 3px 5px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .player-edit:focus {
+      background: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .player-pts {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .x-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-dim);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .x-btn:hover:not(:disabled) {
+      background: var(--danger-soft);
+      color: #fca5a5;
+    }
+
+    /* Settings Grid */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .setting-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-label {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .stepper button {
+      width: 32px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-size: 16px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .stepper span {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .track {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .track::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      transition: 0.18s;
+    }
+
+    .switch input:checked + .track {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .switch input:checked + .track::before {
+      transform: translateX(20px);
+      background: var(--accent);
+    }
+
+    /* Categories */
+    .filter-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .link-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 2px 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .link-btn:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink-muted);
+      transform: none;
+    }
+
+    .subcat-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      margin: 14px 0 8px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px;
+    }
+
+    .cat-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cat-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .cat-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .cat-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .cat-count {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Screens */
+    .screen { display: none; }
+    .screen.active { display: block; animation: rise 0.18s ease; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reveal */
+    .reveal-wrap {
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+    }
+
+    .dot.done { background: var(--accent); border-color: var(--accent); }
+    .dot.now { background: var(--warn); border-color: var(--warn); transform: scale(1.25); }
+
+    .role-box {
+      min-height: 250px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-strong);
+      padding: 24px 18px;
+      margin: 16px 0 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .role-box.is-civ {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .role-box.is-imp {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    .word-display {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .hint-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hold-zone {
+      width: 100%;
+      max-width: 320px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 15px;
+      font-weight: 800;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .hold-zone.holding {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    /* Timer */
+    .timer-num {
+      font-size: 54px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      letter-spacing: -0.03em;
+      margin: 10px 0;
+    }
+
+    .timer-num.warn { color: var(--warn); }
+    .timer-num.zero { color: var(--danger); }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s linear, background-color 0.25s ease;
+    }
+
+    .starter-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .order-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .order-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .order-pill.first {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Voting & Guessing */
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .vote-btn {
+      padding: 14px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .vote-btn.selected {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .guess-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .guess-btn {
+      padding: 11px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .guess-btn:hover { border-color: var(--warn); }
+
+    /* Leaderboard rows */
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 13, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .muted { color: var(--ink-muted); font-size: 13px; }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: calc(100% - 32px);
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media (max-width: 500px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .timer-num { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">И</div>
+        <div class="brand-name">Импостър БГ</div>
+      </div>
+      <div class="header-actions">
+        <button class="ghost-btn" id="btnCustomDeck">Тесте</button>
+        <button class="ghost-btn" id="btnLeaderboard">Класация</button>
+      </div>
+    </header>
+
+    <!-- SETUP -->
+    <main id="screenSetup" class="screen active">
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Играчи (<span id="playerCountLabel">4</span>/15)</div>
+          <span class="tag ok" id="ratioBadge">1 Импостър · 3 Цивилни</span>
+        </div>
+        <div class="row">
+          <input type="text" id="newPlayerInput" class="field" placeholder="Добави играч..." maxlength="22" />
+          <button class="btn btn-primary" id="btnAddPlayer">Добави</button>
+        </div>
+        <div class="players-grid" id="playerList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Правила</div>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-cell">
+            <div class="setting-label">
+              <span>Импостъри</span>
+              <span class="muted" id="maxImposterHint">макс 2</span>
+            </div>
+            <div class="stepper">
+              <button id="btnImpMinus">−</button>
+              <span id="imposterCountVal">1</span>
+              <button id="btnImpPlus">+</button>
+            </div>
+          </div>
+
+          <div class="setting-cell">
+            <div class="setting-label">
+              <span>Таймер</span>
+              <span class="muted">30с / 0с</span>
+            </div>
+            <div class="stepper">
+              <button id="btnTimerMinus">−</button>
+              <span id="timerValLabel">3 мин</span>
+              <button id="btnTimerPlus">+</button>
+            </div>
+          </div>
+
+          <div class="setting-cell">
+            <div class="switch-row">
+              <span class="setting-label">Жокер</span>
+              <label class="switch">
+                <input type="checkbox" id="toggleImposterHint" checked />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="switch-row">
+              <span class="muted" style="font-size:12px;">Сляп режим</span>
+              <label class="switch">
+                <input type="checkbox" id="toggleBlindMode" />
+                <span class="track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Категории</div>
+          <span class="tag" id="poolStatsBadge">0 думи</span>
+        </div>
+        <div class="filter-links">
+          <button class="link-btn" id="btnCatAll">Всички</button>
+          <button class="link-btn" id="btnCatClassic">Класика</button>
+          <button class="link-btn" id="btnCatModern">Модерни</button>
+          <button class="link-btn" id="btnCatNone">Изчисти</button>
+        </div>
+
+        <div class="subcat-label">Модерни</div>
+        <div class="cat-grid" id="catGridModern"></div>
+
+        <div class="subcat-label">Класически</div>
+        <div class="cat-grid" id="catGridClassic"></div>
+
+        <div id="customCatWrapper" style="display:none;">
+          <div class="subcat-label">Тесте</div>
+          <div class="cat-grid" id="catGridCustom"></div>
+        </div>
+      </section>
+
+      <button class="btn btn-primary btn-lg" id="btnStartGame">Започни рунд</button>
+    </main>
+
+    <!-- REVEAL -->
+    <section id="screenReveal" class="screen">
+      <div class="panel reveal-wrap">
+        <div class="panel-head">
+          <span class="tag" id="revealRoundCategory">Категория</span>
+          <button class="btn btn-muted btn-sm" id="btnRerollWord">Смени думата</button>
+        </div>
+
+        <div class="dots" id="revealDots"></div>
+
+        <div class="muted">Телефонът е при</div>
+        <h2 id="revealPlayerName" style="margin:4px 0 0; font-size:26px; font-weight:900;">Играч</h2>
+
+        <div class="role-box" id="roleCard">
+          <div id="roleHiddenState">
+            <div style="font-weight:700; font-size:16px;">Картата е скрита</div>
+            <div class="muted">Задръж бутона отдолу</div>
+          </div>
+          <div id="roleVisibleState" style="display:none; width:100%;"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+          <button class="hold-zone" id="btnHoldReveal">ЗАДРЪЖ ЗА ДА ВИДИШ</button>
+          <button class="btn btn-primary btn-lg" id="btnNextReveal" style="max-width:320px; display:none;">
+            Следващ играч →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCUSSION -->
+    <section id="screenDiscussion" class="screen">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Дискусия</div>
+          <span class="tag" id="discCategoryPill">Категория</span>
+        </div>
+
+        <div class="starter-box">
+          <div class="muted" style="font-size:12px;">Пръв говори</div>
+          <div id="starterPlayerName" style="font-size:22px; font-weight:900; color:#6ee7b7; margin:2px 0;">Играч</div>
+          <div class="order-list" id="turnOrderChips"></div>
+        </div>
+
+        <div class="timer-num" id="timerDisplay">03:00</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="timerBarFill" style="width:100%;"></div>
+        </div>
+
+        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:16px;">
+          <button class="btn btn-muted btn-sm" id="btnTimerToggle">Пауза</button>
+          <button class="btn btn-muted btn-sm" id="btnTimerAdd30">+30с</button>
+        </div>
+
+        <button class="btn btn-danger btn-lg" id="btnGoToVote">Към гласуване</button>
+      </div>
+    </section>
+
+    <!-- VOTING -->
+    <section id="screenVoting" class="screen">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Гласуване</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-muted" id="btnVoteModeConsensus">Консенсус</button>
+            <button class="btn btn-sm btn-muted" id="btnVoteModeBallot">Тайно</button>
+          </div>
+        </div>
+
+        <div id="votingStatusBanner" class="muted" style="margin-bottom:8px;">Изберете заподозрения</div>
+        <div class="vote-grid" id="voteGrid"></div>
+        <button class="btn btn-primary btn-lg" id="btnConfirmVote" disabled>Потвърди</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screenResult" class="screen">
+      <div class="panel" id="lastChanceCard" style="display:none;">
+        <div class="panel-head">
+          <div class="panel-title" style="color:var(--warn);">Последен шанс</div>
+        </div>
+        <p class="muted" id="lastChanceDesc"></p>
+        <div class="guess-grid" id="lastChanceOptions"></div>
+        <div class="row" style="margin-top:12px;">
+          <input type="text" id="lastChanceInput" class="field" placeholder="Или напиши думата..." />
+          <button class="btn btn-warn" id="btnSubmitLastChance">Познай</button>
+        </div>
+      </div>
+
+      <div class="panel" id="roundSummaryCard" style="display:none;">
+        <div style="text-align:center; margin-bottom:16px;">
+          <h2 id="resultHeadline" style="margin:0 0 4px; font-size:22px;">Резултат</h2>
+          <p id="resultSubline" class="muted" style="margin:0;"></p>
+        </div>
+
+        <div class="setting-cell" style="margin-bottom:14px;">
+          <div class="setting-label"><span>Дума</span><strong id="revealFinalWord" style="color:#6ee7b7;"></strong></div>
+          <div class="setting-label"><span>Жокер</span><span id="revealFinalHint" class="muted"></span></div>
+          <div class="setting-label"><span>Импостър</span><span id="revealFinalImposters" style="color:#fca5a5; font-weight:700;"></span></div>
+        </div>
+
+        <div id="roundPointsList"></div>
+
+        <div class="row" style="margin-top:14px;">
+          <button class="btn btn-primary btn-lg" id="btnPlayAgain" style="flex:1;">Нов рунд</button>
+          <button class="btn btn-muted" id="btnBackToSetup">Настройки</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: CUSTOM DECK -->
+  <div class="modal-bg" id="modalCustomDeck">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Приятелско тесте</span>
+        <button class="x-btn" data-close="modalCustomDeck">✕</button>
+      </div>
+      <input type="text" id="customDeckNameInput" class="field" placeholder="Име на тестето" maxlength="24" style="margin-bottom:8px;" />
+      <div class="row" style="margin-bottom:10px;">
+        <input type="text" id="customWordInput" class="field" placeholder="Дума" maxlength="40" />
+        <input type="text" id="customHintInput" class="field" placeholder="Жокер (1 дума)" maxlength="24" />
+        <button class="btn btn-primary" id="btnAddCustomWord">+</button>
+      </div>
+      <div id="customWordsList" style="max-height:200px; overflow-y:auto; margin-bottom:12px;"></div>
+      <div class="row">
+        <button class="btn btn-primary" id="btnShareDeckLink" style="flex:1;">Копирай линк</button>
+        <button class="btn btn-muted" id="btnClearCustomDeck">Изчисти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LEADERBOARD & HISTORY -->
+  <div class="modal-bg" id="modalLeaderboard">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Класация</span>
+        <button class="x-btn" data-close="modalLeaderboard">✕</button>
+      </div>
+      <div id="leaderboardModalList"></div>
+      <div style="border-top:1px solid var(--border); margin:14px 0; padding-top:12px;">
+        <div class="muted" id="usedWordsStats" style="margin-bottom:10px;">Изиграни думи: 0</div>
+        <div class="row">
+          <button class="btn btn-muted btn-sm" id="btnResetScores">Нулирай точки</button>
+          <button class="btn btn-muted btn-sm" id="btnResetUsedWords">Нулирай думи</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastContainer"></div>
+
+  <script>
+    const DICTIONARY = [
+      {
+        id: "bg_cuisine",
+        name: "Кухня",
+        group: "classic",
+        items: [
+          { word: "Баничка", hint: "Закуска" },
+          { word: "Шопска салата", hint: "Трапеза" },
+          { word: "Таратор", hint: "Прохлада" },
+          { word: "Мусака", hint: "Тава" },
+          { word: "Кебапче", hint: "Скара" },
+          { word: "Кюфте", hint: "Мезе" },
+          { word: "Лютеница", hint: "Буркан" },
+          { word: "Кисело мляко", hint: "Закваска" },
+          { word: "Айрян", hint: "Сол" },
+          { word: "Боза", hint: "Гъстота" },
+          { word: "Мекици", hint: "Неделя" },
+          { word: "Капама", hint: "Зима" },
+          { word: "Сарми", hint: "Листа" },
+          { word: "Пълнени чушки", hint: "Ориз" },
+          { word: "Шкембе чорба", hint: "Чесън" },
+          { word: "Курбан чорба", hint: "Казан" },
+          { word: "Боб в гърне", hint: "Глина" },
+          { word: "Гювеч", hint: "Печене" },
+          { word: "Кавърма", hint: "Тиган" },
+          { word: "Луканка", hint: "Подкова" },
+          { word: "Суджук", hint: "Сушене" },
+          { word: "Пастърма", hint: "Подправка" },
+          { word: "Сирене по шопски", hint: "Гювече" },
+          { word: "Миш-маш", hint: "Яйца" },
+          { word: "Тутманик", hint: "Тесто" },
+          { word: "Пърленка", hint: "Пещ" },
+          { word: "Тиквеник", hint: "Есен" },
+          { word: "Мляко с ориз", hint: "Канела" },
+          { word: "Крем карамел", hint: "Захар" },
+          { word: "Баклава", hint: "Сироп" },
+          { word: "Козунак", hint: "Конци" },
+          { word: "Снежанка", hint: "Цедено" },
+          { word: "Кьопоолу", hint: "Патладжан" },
+          { word: "Туршия", hint: "Зимнина" },
+          { word: "Кисело зеле", hint: "Бидон" },
+          { word: "Сланина", hint: "Мезе" },
+          { word: "Пъстърва на скара", hint: "Риба" },
+          { word: "Цаца", hint: "Бира" },
+          { word: "Попара", hint: "Детство" },
+          { word: "Качамак", hint: "Царевица" },
+          { word: "Пататник", hint: "Родопи" },
+          { word: "Клин", hint: "Баница" },
+          { word: "Джолан", hint: "Кокал" },
+          { word: "Телешко варено", hint: "Бульон" },
+          { word: "Пиле с ориз", hint: "Фурна" },
+          { word: "Яхния", hint: "Сос" },
+          { word: "Дроб сърма", hint: "Джоджен" },
+          { word: "Компот", hint: "Зима" },
+          { word: "Сладко от смокини", hint: "Кафе" },
+          { word: "Шарена сол", hint: "Трапеза" }
+        ]
+      },
+      {
+        id: "bg_cities",
+        name: "Градове",
+        group: "classic",
+        items: [
+          { word: "София", hint: "Столица" },
+          { word: "Пловдив", hint: "Тепета" },
+          { word: "Варна", hint: "Море" },
+          { word: "Бургас", hint: "Залив" },
+          { word: "Велико Търново", hint: "Царевец" },
+          { word: "Русе", hint: "Дунав" },
+          { word: "Стара Загора", hint: "Липи" },
+          { word: "Плевен", hint: "Панорама" },
+          { word: "Благоевград", hint: "Юг" },
+          { word: "Перник", hint: "Сурва" },
+          { word: "Банско", hint: "Писти" },
+          { word: "Несебър", hint: "Полуостров" },
+          { word: "Созопол", hint: "Аполония" },
+          { word: "Копривщица", hint: "Възраждане" },
+          { word: "Трявна", hint: "Резбарство" },
+          { word: "Мелник", hint: "Вино" },
+          { word: "Казанлък", hint: "Рози" },
+          { word: "Габрово", hint: "Хумор" },
+          { word: "Шумен", hint: "Плато" },
+          { word: "Видин", hint: "Крепост" },
+          { word: "Ловеч", hint: "Мост" },
+          { word: "Асеновград", hint: "Рокли" },
+          { word: "Сандански", hint: "Минерали" },
+          { word: "Хисаря", hint: "Терми" },
+          { word: "Велинград", hint: "Спа" },
+          { word: "Александър Невски", hint: "Куполи" },
+          { word: "НДК", hint: "Конгрес" },
+          { word: "Орлов мост", hint: "Кръстовище" },
+          { word: "Царевец", hint: "Твърдина" },
+          { word: "Рилски манастир", hint: "Святост" },
+          { word: "Бачковски манастир", hint: "Икона" },
+          { word: "Белоградчишки скали", hint: "Червено" },
+          { word: "Перперикон", hint: "Древност" },
+          { word: "Мадарски конник", hint: "Релеф" },
+          { word: "Шипка", hint: "Свобода" },
+          { word: "Бузлуджа", hint: "Чиния" },
+          { word: "Античен театър", hint: "Мрамор" },
+          { word: "Капана", hint: "Квартал" },
+          { word: "Слънчев бряг", hint: "Курорт" },
+          { word: "Златни пясъци", hint: "Пясък" },
+          { word: "Синеморец", hint: "Устие" },
+          { word: "Балчик", hint: "Ботаника" },
+          { word: "Калиакра", hint: "Нос" },
+          { word: "Дяволският мост", hint: "Арка" },
+          { word: "Чудните мостове", hint: "Каньон" },
+          { word: "Етъра", hint: "Занаяти" },
+          { word: "Боженци", hint: "Калдъръм" },
+          { word: "Жеравна", hint: "Дърво" },
+          { word: "Кърджали", hint: "Язовир" },
+          { word: "Смолян", hint: "Борове" }
+        ]
+      },
+      {
+        id: "bg_music",
+        name: "Музика",
+        group: "classic",
+        items: [
+          { word: "Азис", hint: "Провокация" },
+          { word: "Лили Иванова", hint: "Прима" },
+          { word: "Слави Трифонов", hint: "Бенд" },
+          { word: "Криско", hint: "Бийт" },
+          { word: "Графа", hint: "Пиано" },
+          { word: "Миро", hint: "Каризма" },
+          { word: "Преслава", hint: "Попфолк" },
+          { word: "Галена", hint: "Блясък" },
+          { word: "Софи Маринова", hint: "Октави" },
+          { word: "Тони Стораро", hint: "Тембър" },
+          { word: "Фики", hint: "Мускули" },
+          { word: "Меди", hint: "Балада" },
+          { word: "Емилия", hint: "Дует" },
+          { word: "Ицо Хазарта", hint: "Рими" },
+          { word: "Ъпсурт", hint: "Рап" },
+          { word: "Б.Т.Р.", hint: "Рок" },
+          { word: "Щурците", hint: "Клетва" },
+          { word: "Сигнал", hint: "Легенда" },
+          { word: "ФСБ", hint: "Прогресив" },
+          { word: "Васил Найденов", hint: "Естрада" },
+          { word: "Йорданка Христова", hint: "Класика" },
+          { word: "Емил Димитров", hint: "Родина" },
+          { word: "Милена Славова", hint: "Пънк" },
+          { word: "Остава", hint: "Инди" },
+          { word: "Дара", hint: "Поп" },
+          { word: "Михаела Филева", hint: "Вокал" },
+          { word: "Папи Ханс", hint: "Ирония" },
+          { word: "100 Кила", hint: "Ланци" },
+          { word: "Боро Първи", hint: "Варна" },
+          { word: "Вирго", hint: "Трап" },
+          { word: "Филип Киркоров", hint: "Сцена" },
+          { word: "Валя Балканска", hint: "Космос" },
+          { word: "Николина Чакърдъкова", hint: "Фолклор" },
+          { word: "Деси Слава", hint: "Глас" },
+          { word: "Камелия", hint: "Хит" },
+          { word: "Ивана", hint: "Шампанско" },
+          { word: "Глория", hint: "Дива" },
+          { word: "Константин", hint: "Шега" },
+          { word: "Орхан Мурад", hint: "Слънца" },
+          { word: "Любо Киров", hint: "Романтика" },
+          { word: "Орлин Павлов", hint: "Джаз" },
+          { word: "Поли Генова", hint: "Евровизия" },
+          { word: "Виктория Георгиева", hint: "Емоция" },
+          { word: "Молец", hint: "Дуо" },
+          { word: "Дивна", hint: "Енергия" }
+        ]
+      },
+      {
+        id: "bg_traditions",
+        name: "Традиции",
+        group: "classic",
+        items: [
+          { word: "Баба Марта", hint: "Пролет" },
+          { word: "Мартеница", hint: "Конец" },
+          { word: "Кукери", hint: "Маски" },
+          { word: "Нестинарство", hint: "Жарава" },
+          { word: "Сурваки", hint: "Дрян" },
+          { word: "Коледари", hint: "Песни" },
+          { word: "Бъдни вечер", hint: "Трапеза" },
+          { word: "Питка с паричка", hint: "Късмет" },
+          { word: "Лазаровден", hint: "Венче" },
+          { word: "Цветница", hint: "Върба" },
+          { word: "Великден", hint: "Яйца" },
+          { word: "Гергьовден", hint: "Агне" },
+          { word: "Йордановден", hint: "Кръст" },
+          { word: "Трифон Зарезан", hint: "Лоза" },
+          { word: "24 май", hint: "Букви" },
+          { word: "3 март", hint: "Знаме" },
+          { word: "6 септември", hint: "Съединение" },
+          { word: "22 септември", hint: "Независимост" },
+          { word: "Сирни Заговезни", hint: "Прошка" },
+          { word: "Хамкане", hint: "Халва" },
+          { word: "Оратник", hint: "Огън" },
+          { word: "Еньовден", hint: "Билки" },
+          { word: "Димитровден", hint: "Есен" },
+          { word: "Никулден", hint: "Люспи" },
+          { word: "Ивановден", hint: "Здраве" },
+          { word: "Право хоро", hint: "Кръг" },
+          { word: "Ръченица", hint: "Такт" },
+          { word: "Дунавско хоро", hint: "Полунощ" },
+          { word: "Гайда", hint: "Пискун" },
+          { word: "Кавал", hint: "Мелодия" },
+          { word: "Тъпан", hint: "Ритъм" },
+          { word: "Народна носия", hint: "Престилка" },
+          { word: "Шевица", hint: "Бродерия" },
+          { word: "Менче с вода", hint: "Праг" },
+          { word: "Посрещане на сватба", hint: "Мед" },
+          { word: "Кръщене", hint: "Свещ" },
+          { word: "Имен ден", hint: "Почерпка" },
+          { word: "Погача", hint: "Новородено" },
+          { word: "Прощъпулник", hint: "Избор" },
+          { word: "Джулай Морнинг", hint: "Изгрев" },
+          { word: "Първи учебен ден", hint: "Звънец" },
+          { word: "Абитуриентски бал", hint: "Броене" },
+          { word: "Събор", hint: "Мегдан" },
+          { word: "Пеперуда", hint: "Дъжд" },
+          { word: "Андреевден", hint: "Зърно" }
+        ]
+      },
+      {
+        id: "bg_daily",
+        name: "Ежедневие",
+        group: "classic",
+        items: [
+          { word: "Градски транспорт", hint: "Спирка" },
+          { word: "Панелка", hint: "Блок" },
+          { word: "Пазар", hint: "Щанд" },
+          { word: "Кафе на крак", hint: "Сутрин" },
+          { word: "Синя зона", hint: "Паркинг" },
+          { word: "Ремонт на улицата", hint: "Конуси" },
+          { word: "Опашка в банка", hint: "Билетче" },
+          { word: "БДЖ", hint: "Влак" },
+          { word: "Маршрутка", hint: "Шофьор" },
+          { word: "Събрание на входа", hint: "Асансьор" },
+          { word: "Тераса с буркани", hint: "Балкон" },
+          { word: "КАТ", hint: "Талон" },
+          { word: "Личен лекар", hint: "Направление" },
+          { word: "Аптека на ъгъла", hint: "Рецепта" },
+          { word: "Денонощен магазин", hint: "Нощ" },
+          { word: "Баничарница", hint: "Витрина" },
+          { word: "Супермаркет", hint: "Количка" },
+          { word: "Куриер", hint: "Пратка" },
+          { word: "Еконт", hint: "Офис" },
+          { word: "Междублоково пространство", hint: "Пейка" },
+          { word: "Клюкарница пред входа", hint: "Баби" },
+          { word: "Зимно почистване", hint: "Сняг" },
+          { word: "Винетка", hint: "Магистрала" },
+          { word: "Автомивка на самообслужване", hint: "Жетон" },
+          { word: "Парно", hint: "Сметка" },
+          { word: "Климатик", hint: "Прохлада" },
+          { word: "Прекъсване на водата", hint: "Кофа" },
+          { word: "Токов удар", hint: "Тъмнина" },
+          { word: "Тротоарни плочки", hint: "Локва" },
+          { word: "Софийско метро", hint: "Тунел" },
+          { word: "Трамвай", hint: "Релси" },
+          { word: "Тролей", hint: "Жици" },
+          { word: "Такси", hint: "Тарифа" },
+          { word: "Бензиностанция", hint: "Гориво" },
+          { word: "Кръчма", hint: "Ракия" },
+          { word: "Механа", hint: "Камина" },
+          { word: "Мол", hint: "Магазини" },
+          { word: "Поща", hint: "Писмо" },
+          { word: "Община", hint: "Печат" },
+          { word: "Детска градина", hint: "Раница" },
+          { word: "Фризьорски салон", hint: "Ножица" },
+          { word: "Аптечка в колата", hint: "Проверка" },
+          { word: "Светофар", hint: "Кръстовище" },
+          { word: "Пешеходна пътека", hint: "Зебра" },
+          { word: "Боклукчийски камион", hint: "Ранно" },
+          { word: "Празнично пазаруване", hint: "Опашка" },
+          { word: "Неделно пране", hint: "Щипки" },
+          { word: "Почивка в Гърция", hint: "Граница" },
+          { word: "Вила на село", hint: "Двор" },
+          { word: "Съсед с бормашина", hint: "Шум" }
+        ]
+      },
+      {
+        id: "bg_sports",
+        name: "Спорт",
+        group: "classic",
+        items: [
+          { word: "Христо Стоичков", hint: "Камата" },
+          { word: "Димитър Бербатов", hint: "Деветка" },
+          { word: "Григор Димитров", hint: "Бекхенд" },
+          { word: "Стефка Костадинова", hint: "Скок" },
+          { word: "Йордан Йовчев", hint: "Халки" },
+          { word: "Ивет Лалова", hint: "Спринт" },
+          { word: "Кубрат Пулев", hint: "Ринг" },
+          { word: "Карлос Насар", hint: "Щанга" },
+          { word: "Александър Везенков", hint: "Кош" },
+          { word: "Матей Казийски", hint: "Мрежа" },
+          { word: "Пламен Константинов", hint: "Гибона" },
+          { word: "Екатерина Дафовска", hint: "Злато" },
+          { word: "Станка Златева", hint: "Тепих" },
+          { word: "Илияна Раева", hint: "Грация" },
+          { word: "Златните момичета", hint: "Лента" },
+          { word: "Красимир Балъков", hint: "Плеймейкър" },
+          { word: "Стилиян Петров", hint: "Капитан" },
+          { word: "Мартин Петров", hint: "Крило" },
+          { word: "Георги Аспарухов", hint: "Гунди" },
+          { word: "САЩ '94", hint: "Четвърти" },
+          { word: "Левски", hint: "Герена" },
+          { word: "ЦСКА", hint: "Армията" },
+          { word: "Лудогорец", hint: "Орли" },
+          { word: "Ботев Пловдив", hint: "Канарчета" },
+          { word: "Локомотив Пловдив", hint: "Лаута" },
+          { word: "ПФК Черно море", hint: "Тича" },
+          { word: "Национален стадион", hint: "Трибуни" },
+          { word: "Арена София", hint: "Зала" },
+          { word: "Вечното дерби", hint: "Съперничество" },
+          { word: "Борба", hint: "Медал" },
+          { word: "Вдигане на тежести", hint: "Магнезий" },
+          { word: "Художествена гимнастика", hint: "Обръч" },
+          { word: "Волейбол", hint: "Блокада" },
+          { word: "Тенис", hint: "Ракета" },
+          { word: "Бокс", hint: "Ръкавици" },
+          { word: "Биатлон", hint: "Мишена" },
+          { word: "Сноуборд", hint: "Сняг" },
+          { word: "Шахмат", hint: "Дъска" },
+          { word: "Веселин Топалов", hint: "Гросмайстор" },
+          { word: "Нургюл Салимова", hint: "Надежда" },
+          { word: "Антоанета Стефанова", hint: "Корона" },
+          { word: "Петър Стойчев", hint: "Плуване" },
+          { word: "Мария Гроздева", hint: "Пистолет" },
+          { word: "Тереза Маринова", hint: "Сидни" },
+          { word: "Алберт Попов", hint: "Слалом" }
+        ]
+      },
+      {
+        id: "bg_cinema",
+        name: "Кино",
+        group: "classic",
+        items: [
+          { word: "Оркестър без име", hint: "Рено" },
+          { word: "Топло", hint: "Радиатор" },
+          { word: "Господин за един ден", hint: "Пурко" },
+          { word: "Вчера", hint: "Клетва" },
+          { word: "Козият рог", hint: "Отмъщение" },
+          { word: "Време разделно", hint: "Епос" },
+          { word: "Опасен чар", hint: "Измамник" },
+          { word: "Двойникът", hint: "Братовчед" },
+          { word: "С деца на море", hint: "Щъркел" },
+          { word: "Таралежите се раждат без бодли", hint: "Пакости" },
+          { word: "Войната на таралежите", hint: "Двор" },
+          { word: "Дами канят", hint: "Инструктор" },
+          { word: "Баш майсторът", hint: "Ремонт" },
+          { word: "Под прикритие", hint: "Мафия" },
+          { word: "Стъклен дом", hint: "Мол" },
+          { word: "Столичани в повече", hint: "Клан" },
+          { word: "Откраднат живот", hint: "Болница" },
+          { word: "Дървото на живота", hint: "Сага" },
+          { word: "Дзифт", hint: "Ноар" },
+          { word: "Светът е голям", hint: "Табла" },
+          { word: "Възвишение", hint: "Котел" },
+          { word: "Тодор Колев", hint: "Цигулка" },
+          { word: "Георги Калоянчев", hint: "Комедия" },
+          { word: "Стоянка Мутафова", hint: "Стихия" },
+          { word: "Татяна Лолова", hint: "Смях" },
+          { word: "Невена Коканова", hint: "Кралица" },
+          { word: "Стефан Данаилов", hint: "Ламбо" },
+          { word: "Мариан Вълев", hint: "Куката" },
+          { word: "Захари Бахаров", hint: "Харизма" },
+          { word: "Теодора Духовникова", hint: "Елегантност" },
+          { word: "Стани богат", hint: "Жокер" },
+          { word: "Комиците", hint: "Скеч" },
+          { word: "Господари на ефира", hint: "Скункс" },
+          { word: "Шоуто на Николаос", hint: "Токшоу" },
+          { word: "Фермата", hint: "Дуел" },
+          { word: "Като две капки вода", hint: "Имитация" },
+          { word: "Гласът на България", hint: "Столове" },
+          { word: "Маскираният певец", hint: "Костюм" },
+          { word: "Черешката на тортата", hint: "Вечеря" },
+          { word: "Семейни войни", hint: "Анкета" },
+          { word: "Сделка или не", hint: "Кутии" },
+          { word: "Минута е много", hint: "Викторина" },
+          { word: "Сънчо", hint: "Лека" },
+          { word: "Златният скункс", hint: "Гаф" }
+        ]
+      }
+    ];
+
+    DICTIONARY.push(
+      {
+        id: "bg_nature",
+        name: "Природа",
+        group: "classic",
+        items: [
+          { word: "Рила", hint: "Езера" },
+          { word: "Пирин", hint: "Мрамор" },
+          { word: "Стара планина", hint: "Балкан" },
+          { word: "Родопи", hint: "Орфей" },
+          { word: "Витоша", hint: "Морени" },
+          { word: "Странджа", hint: "Зеленика" },
+          { word: "Връх Мусала", hint: "Първенец" },
+          { word: "Връх Вихрен", hint: "Еделвайс" },
+          { word: "Връх Ботев", hint: "Станция" },
+          { word: "Черни връх", hint: "Вятър" },
+          { word: "Седемте рилски езера", hint: "Бъбрека" },
+          { word: "Река Дунав", hint: "Граница" },
+          { word: "Река Искър", hint: "Пролом" },
+          { word: "Река Марица", hint: "Тракия" },
+          { word: "Река Струма", hint: "Рафтинг" },
+          { word: "Река Велека", hint: "Лилии" },
+          { word: "Черно море", hint: "Вълни" },
+          { word: "Крушунски водопади", hint: "Каскада" },
+          { word: "Райското пръскало", hint: "Височина" },
+          { word: "Деветашка пещера", hint: "Прозорци" },
+          { word: "Дяволското гърло", hint: "Бездна" },
+          { word: "Ягодинска пещера", hint: "Сталактити" },
+          { word: "Съева дупка", hint: "Зали" },
+          { word: "Проходна", hint: "Очите" },
+          { word: "Сребърна", hint: "Пеликани" },
+          { word: "Побити камъни", hint: "Колони" },
+          { word: "Стобски пирамиди", hint: "Кули" },
+          { word: "Иракли", hint: "Палатки" },
+          { word: "Карадере", hint: "Диво" },
+          { word: "Камчия", hint: "Лонгоз" },
+          { word: "Шабла", hint: "Фар" },
+          { word: "Тюленово", hint: "Арки" },
+          { word: "Язовир Искър", hint: "Вода" },
+          { word: "Язовир Доспат", hint: "Пъстърва" },
+          { word: "Язовир Батак", hint: "Остров" },
+          { word: "Еделвайс", hint: "Цвете" },
+          { word: "Кафява мечка", hint: "Гора" },
+          { word: "Дива коза", hint: "Урви" },
+          { word: "Белоглав лешояд", hint: "Арда" },
+          { word: "Каньонът на водопадите", hint: "Мостчета" },
+          { word: "Триградско ждрело", hint: "Стени" },
+          { word: "Врачански Балкан", hint: "Алпинизъм" },
+          { word: "Козя стена", hint: "Хижа" },
+          { word: "Кончето", hint: "Ръб" },
+          { word: "Мальовица", hint: "Връх" }
+        ]
+      },
+      {
+        id: "professions",
+        name: "Професии",
+        group: "classic",
+        items: [
+          { word: "Програмист", hint: "Код" },
+          { word: "Лекар", hint: "Престилка" },
+          { word: "Учител", hint: "Дневник" },
+          { word: "Пожарникар", hint: "Сирена" },
+          { word: "Полицай", hint: "Патрулка" },
+          { word: "Адвокат", hint: "Дело" },
+          { word: "Готвач", hint: "Кухня" },
+          { word: "Сервитьор", hint: "Поднос" },
+          { word: "Барман", hint: "Шейкър" },
+          { word: "Шофьор на тир", hint: "Магистрала" },
+          { word: "Таксиджия", hint: "Маршрут" },
+          { word: "Пилот", hint: "Облаци" },
+          { word: "Стюардеса", hint: "Полет" },
+          { word: "Архитект", hint: "Чертеж" },
+          { word: "Строител", hint: "Каска" },
+          { word: "Електротехник", hint: "Кабели" },
+          { word: "Водопроводчик", hint: "Тръби" },
+          { word: "Автомонтьор", hint: "Масло" },
+          { word: "Фризьор", hint: "Ножица" },
+          { word: "Зъболекар", hint: "Упойка" },
+          { word: "Ветеринар", hint: "Лапи" },
+          { word: "Журналист", hint: "Микрофон" },
+          { word: "Фотограф", hint: "Обектив" },
+          { word: "Актьор", hint: "Сцена" },
+          { word: "Диджей", hint: "Пулт" },
+          { word: "Счетоводител", hint: "Фактура" },
+          { word: "Брокер", hint: "Ключове" },
+          { word: "Фермер", hint: "Трактор" },
+          { word: "Пчелар", hint: "Кошер" },
+          { word: "Месар", hint: "Сатер" },
+          { word: "Хлебар", hint: "Брашно" },
+          { word: "Доставчик на храна", hint: "Раница" },
+          { word: "Спасител на плажа", hint: "Свирка" },
+          { word: "Планински водач", hint: "Маркировка" },
+          { word: "Библиотекар", hint: "Тишина" },
+          { word: "Преводач", hint: "Езици" },
+          { word: "Психолог", hint: "Диван" },
+          { word: "Фитнес инструктор", hint: "Серии" },
+          { word: "Дизайнер", hint: "Палитра" },
+          { word: "Маркетолог", hint: "Реклама" },
+          { word: "Мениджър", hint: "Срещи" },
+          { word: "Охранител", hint: "Радиостанция" },
+          { word: "Козметик", hint: "Маска" },
+          { word: "Шивач", hint: "Игла" },
+          { word: "Механик", hint: "Инструменти" }
+        ]
+      },
+      {
+        id: "home_objects",
+        name: "Предмети",
+        group: "classic",
+        items: [
+          { word: "Дистанционно", hint: "Батерии" },
+          { word: "Хладилник", hint: "Студ" },
+          { word: "Пералня", hint: "Чорапи" },
+          { word: "Прахосмукачка", hint: "Прах" },
+          { word: "Ютия", hint: "Пара" },
+          { word: "Микровълнова", hint: "Топлина" },
+          { word: "Тостер", hint: "Филия" },
+          { word: "Кафемашина", hint: "Еспресо" },
+          { word: "Чайник", hint: "Свирка" },
+          { word: "Тиган", hint: "Палачинка" },
+          { word: "Тенджера", hint: "Капак" },
+          { word: "Дъска за рязане", hint: "Нож" },
+          { word: "Тирбушон", hint: "Тапа" },
+          { word: "Отварачка", hint: "Капачка" },
+          { word: "Блендер", hint: "Смути" },
+          { word: "Овлажнител", hint: "Пара" },
+          { word: "Вентилатор", hint: "Перка" },
+          { word: "Радиатор", hint: "Топло" },
+          { word: "Завеса", hint: "Прозорец" },
+          { word: "Килим", hint: "Под" },
+          { word: "Диван", hint: "Хол" },
+          { word: "Възглавница", hint: "Сън" },
+          { word: "Одеяло", hint: "Мекота" },
+          { word: "Огледало", hint: "Отражение" },
+          { word: "Четка за зъби", hint: "Паста" },
+          { word: "Сешоар", hint: "Коса" },
+          { word: "Самобръсначка", hint: "Острие" },
+          { word: "Кърпа", hint: "Баня" },
+          { word: "Сапун", hint: "Пяна" },
+          { word: "Зарядно", hint: "Кабел" },
+          { word: "Разклонител", hint: "Контакт" },
+          { word: "Рутер", hint: "Сигнал" },
+          { word: "Телевизор", hint: "Екран" },
+          { word: "Лампа", hint: "Светлина" },
+          { word: "Будилник", hint: "Сутрин" },
+          { word: "Календар", hint: "Дати" },
+          { word: "Ножица", hint: "Хартия" },
+          { word: "Тиксо", hint: "Лепенка" },
+          { word: "Ключове", hint: "Брава" },
+          { word: "Чадър", hint: "Дъжд" },
+          { word: "Чехли", hint: "Антре" },
+          { word: "Закачалка", hint: "Гардероб" },
+          { word: "Сушилник", hint: "Пране" },
+          { word: "Кош за боклук", hint: "Торба" },
+          { word: "Аптечка", hint: "Лепенки" }
+        ]
+      },
+      {
+        id: "bg_slang",
+        name: "Жаргон",
+        group: "modern",
+        items: [
+          { word: "Батка", hint: "Фитнес" },
+          { word: "Кифла", hint: "Селфи" },
+          { word: "Филмар", hint: "Сценарий" },
+          { word: "Айляк", hint: "Спокойствие" },
+          { word: "Балък", hint: "Наивник" },
+          { word: "Шматка", hint: "Разсеян" },
+          { word: "Кинти", hint: "Пари" },
+          { word: "Схемата", hint: "Уговорка" },
+          { word: "Гъзар", hint: "Статус" },
+          { word: "Чалготека", hint: "Салфетки" },
+          { word: "Джам", hint: "Стъкло" },
+          { word: "Маняк", hint: "Приятел" },
+          { word: "Пичага", hint: "Точен" },
+          { word: "Мазало", hint: "Хаос" },
+          { word: "Топ", hint: "Върхът" },
+          { word: "Криндж", hint: "Срам" },
+          { word: "Вайб", hint: "Усещане" },
+          { word: "Хейтър", hint: "Злоба" },
+          { word: "Спам", hint: "Излишък" },
+          { word: "Блъф", hint: "Лъжа" },
+          { word: "Мутра", hint: "Деветдесетте" },
+          { word: "Тартор", hint: "Шеф" },
+          { word: "Тарикат", hint: "Хитър" },
+          { word: "Кеш", hint: "Банкноти" },
+          { word: "Флекс", hint: "Хвалба" },
+          { word: "Чилкам", hint: "Почивам" },
+          { word: "Драми", hint: "Напрежение" },
+          { word: "Скъсаняк", hint: "Безпаричие" },
+          { word: "Тупалка", hint: "Сила" },
+          { word: "Бомба", hint: "Удар" },
+          { word: "Лаф", hint: "Разговор" },
+          { word: "Бъзик", hint: "Шега" },
+          { word: "Спичам", hint: "Блокирам" },
+          { word: "Избухвам", hint: "Купон" },
+          { word: "Забивам", hint: "Свалка" },
+          { word: "Флирт", hint: "Намек" },
+          { word: "Гоуствам", hint: "Изчезвам" },
+          { word: "Сингл", hint: "Свободен" },
+          { word: "Токсик", hint: "Отрова" },
+          { word: "Ред флег", hint: "Сигнал" },
+          { word: "Симп", hint: "Ухажор" },
+          { word: "Делулу", hint: "Илюзия" },
+          { word: "Кефи ме", hint: "Харесва" },
+          { word: "Назобен", hint: "Добавки" },
+          { word: "Джиткам", hint: "Карам" },
+          { word: "Бачкам", hint: "Труд" },
+          { word: "Кибича", hint: "Чакам" },
+          { word: "Тънкаж", hint: "Евтино" },
+          { word: "Мента", hint: "Фалшиво" },
+          { word: "Брутален", hint: "Крайност" }
+        ]
+      },
+      {
+        id: "bg_tiktok_memes",
+        name: "Мемета",
+        group: "modern",
+        items: [
+          { word: "Всичко е точно", hint: "Спокойствие" },
+          { word: "Няма такъв филм", hint: "Недоверие" },
+          { word: "Баба Гицка", hint: "Интернет" },
+          { word: "Психо", hint: "Крайност" },
+          { word: "Студентски град", hint: "Нощи" },
+          { word: "Пернишки Голф", hint: "Легенда" },
+          { word: "Лютеница на филия", hint: "Класика" },
+          { word: "К'во става бе", hint: "Учудване" },
+          { word: "Ало, да!", hint: "Телефон" },
+          { word: "Бъркаш в здравето ми", hint: "Нерви" },
+          { word: "Няма пари, действай", hint: "Импровизация" },
+          { word: "Шефе, к'во правим", hint: "Дилема" },
+          { word: "Кой ми сра в гащите", hint: "Вина" },
+          { word: "Давай, Цецо!", hint: "Подкрепа" },
+          { word: "Силна ракия", hint: "Огън" },
+          { word: "Селфи във фитнеса", hint: "Огледало" },
+          { word: "Балкон с мушкато", hint: "Панелка" },
+          { word: "Мамо, гладен съм", hint: "Обаждане" },
+          { word: "Отивам за цигари", hint: "Изчезване" },
+          { word: "Котка върху клавиатура", hint: "Инцидент" },
+          { word: "Бормашина в неделя", hint: "Съсед" },
+          { word: "Черен петък", hint: "Етикети" },
+          { word: "Снимка с табела", hint: "Трофей" },
+          { word: "Куче в чанта", hint: "Мода" },
+          { word: "Пътна дупка", hint: "Асфалт" },
+          { word: "БМВ на сняг", hint: "Дрифт" },
+          { word: "Бидон със зеле", hint: "Мазе" },
+          { word: "Торба от Лидл", hint: "Куфар" },
+          { word: "Айрян два литра", hint: "Бутилка" },
+          { word: "Топ коментар", hint: "Мъдрост" },
+          { word: "Баба пред блока", hint: "Наблюдение" },
+          { word: "Кючек в ТикТок", hint: "Танц" },
+          { word: "Лайв в ТикТок", hint: "Подаръци" },
+          { word: "Скрийншот на чат", hint: "Доказателство" },
+          { word: "Гласово пет минути", hint: "Подкаст" },
+          { word: "Главни букви", hint: "Викане" },
+          { word: "Три точки", hint: "Очакване" },
+          { word: "Син тик", hint: "Игнор" },
+          { word: "Мамин сладък", hint: "Разглезен" },
+          { word: "Бай Ганьо", hint: "Европа" },
+          { word: "Тъща на гости", hint: "Проверка" },
+          { word: "Пържени картофи със сирене", hint: "Хайвер" },
+          { word: "Шопска с ракия", hint: "Комбинация" },
+          { word: "Автобус 280", hint: "Експедиция" },
+          { word: "Опашка за банички", hint: "Сутрин" },
+          { word: "Кучето изяде домашното", hint: "Извинение" },
+          { word: "Счупен асансьор", hint: "Кардио" },
+          { word: "Сватбен оркестър", hint: "Двор" },
+          { word: "Чалга ремикс", hint: "Парти" },
+          { word: "Басейн на терасата", hint: "Смелост" }
+        ]
+      },
+      {
+        id: "bg_creators",
+        name: "Ютуб",
+        group: "modern",
+        items: [
+          { word: "Слави Клашъра", hint: "Класации" },
+          { word: "Чефо", hint: "Скечове" },
+          { word: "Флора", hint: "Интервюта" },
+          { word: "Любо Жечев", hint: "Разследвания" },
+          { word: "Цанов", hint: "Конспирации" },
+          { word: "Тото", hint: "Подкаст" },
+          { word: "Ергенът", hint: "Рози" },
+          { word: "Игри на волята", hint: "Племена" },
+          { word: "Емил Конрад", hint: "Пионер" },
+          { word: "Стан и Стефи", hint: "Влог" },
+          { word: "Киро Брейка", hint: "Гараж" },
+          { word: "Гошо от Почивка", hint: "Поръчка" },
+          { word: "Анди Студио", hint: "Предизвикателства" },
+          { word: "Хевънбул", hint: "Гейминг" },
+          { word: "Готик", hint: "Майнкрафт" },
+          { word: "Айде БГ", hint: "Дуо" },
+          { word: "Маги и Крис", hint: "Семейство" },
+          { word: "Алекс Петканова", hint: "Сторита" },
+          { word: "Даниел Петканов", hint: "Репортер" },
+          { word: "Николета Лозанова", hint: "Блясък" },
+          { word: "Ивка Бейбе", hint: "Въпроси" },
+          { word: "Мартин Карбовски", hint: "Истории" },
+          { word: "Наум Шопов", hint: "Водещ" },
+          { word: "Ралица Паскалева", hint: "Арена" },
+          { word: "Димо Алексиев", hint: "Остров" },
+          { word: "Николаос Цитиридис", hint: "Стендап" },
+          { word: "Димитър Рачков", hint: "Усмивка" },
+          { word: "Геро", hint: "Сцена" },
+          { word: "Зуека", hint: "Очила" },
+          { word: "Теди Александрова", hint: "Клуб" },
+          { word: "Биляниш", hint: "Грим" },
+          { word: "Мила Роберт", hint: "Арт" },
+          { word: "Иво Димчев", hint: "Авангард" },
+          { word: "Гала", hint: "Кафе" },
+          { word: "Виктор Николаев", hint: "Блок" },
+          { word: "Ани Цолова", hint: "Новини" },
+          { word: "Мира Добрева", hint: "Репортаж" },
+          { word: "Георги Милков", hint: "Пътешествия" },
+          { word: "Шеф Манчев", hint: "Кошмари" },
+          { word: "Шеф Ангелов", hint: "Кухня" }
+        ]
+      },
+      {
+        id: "nightlife_student",
+        name: "Студентски",
+        group: "modern",
+        items: [
+          { word: "Наздраве", hint: "Чаши" },
+          { word: "Шотова", hint: "Екс" },
+          { word: "Бира пред блока", hint: "Пейка" },
+          { word: "Дюнер в 4 сутринта", hint: "Спасение" },
+          { word: "Сесия", hint: "Кафе" },
+          { word: "Изпит", hint: "Билетче" },
+          { word: "Пищов", hint: "Ръкав" },
+          { word: "Общежитие", hint: "Коридор" },
+          { word: "Студентска книжка", hint: "Подпис" },
+          { word: "Заверка", hint: "Професор" },
+          { word: "Преписване", hint: "Редове" },
+          { word: "Домашнярка", hint: "Село" },
+          { word: "Афтърпарти", hint: "Изгрев" },
+          { word: "Фейс контрол", hint: "Вход" },
+          { word: "Сепаре", hint: "Бутилка" },
+          { word: "Салфетки във въздуха", hint: "Клуб" },
+          { word: "Бял ром с кола", hint: "Бар" },
+          { word: "Мента със спрайт", hint: "Свежест" },
+          { word: "Махмурлук", hint: "Глава" },
+          { word: "Айрян със сол", hint: "Лек" },
+          { word: "Шкембе в 6 сутринта", hint: "Оцет" },
+          { word: "Осма декември", hint: "Хижа" },
+          { word: "Купон в апартамент", hint: "Съседи" },
+          { word: "Последно метро", hint: "Спринт" },
+          { word: "Нощна линия", hint: "Автобус" },
+          { word: "Такси без апарат", hint: "Тарифа" },
+          { word: "Счупена чаша", hint: "Аплодисменти" },
+          { word: "Караоке", hint: "Пеене" },
+          { word: "Биър понг", hint: "Топче" },
+          { word: "Истина или предизвикателство", hint: "Кръг" },
+          { word: "Колеги", hint: "Специалност" },
+          { word: "Лекция в 8 сутринта", hint: "Зала" },
+          { word: "Кафе машина", hint: "Жетони" },
+          { word: "Копирен център", hint: "Принтер" },
+          { word: "Стипендия", hint: "Превод" },
+          { word: "Наем", hint: "Месец" },
+          { word: "Съквартирант", hint: "Стая" },
+          { word: "Микровълнова в стаята", hint: "Спагети" },
+          { word: "Студентски стол", hint: "Супа" },
+          { word: "Дипломиране", hint: "Тога" },
+          { word: "Бал на випуска", hint: "Костюм" },
+          { word: "Чалга парти", hint: "Ритъм" },
+          { word: "Техно парти", hint: "Бас" },
+          { word: "Бар на плажа", hint: "Пясък" },
+          { word: "Нощно къпане", hint: "Звезди" }
+        ]
+      }
+    );
+
+    const STORAGE_KEY = "imposter_bg_v2_state";
+
+    const DEFAULT_STATE = {
+      players: [
+        { id: "p1", name: "Играч 1", score: 0 },
+        { id: "p2", name: "Играч 2", score: 0 },
+        { id: "p3", name: "Играч 3", score: 0 },
+        { id: "p4", name: "Играч 4", score: 0 }
+      ],
+      imposterCount: 1,
+      timerMinutes: 3,
+      imposterHintEnabled: true,
+      blindMode: false,
+      selectedCategories: DICTIONARY.map(c => c.id),
+      usedWords: [],
+      customDeck: { name: "Нашето", items: [] }
+    };
+
+    let state = loadState();
+
+    let round = {
+      active: false,
+      wordObj: null,
+      imposterIds: [],
+      revealIndex: 0,
+      hasPeekedCurrent: false,
+      starterId: null,
+      turnOrder: [],
+      timerRemaining: 0,
+      timerTotal: 0,
+      timerInterval: null,
+      timerPaused: false,
+      warned30: false,
+      warned0: false,
+      voteMode: "consensus",
+      ballotIndex: 0,
+      ballotVotes: {},
+      selectedSuspectId: null,
+      runoffIds: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          players: Array.isArray(parsed.players) && parsed.players.length >= 3
+            ? parsed.players
+            : structuredClone(DEFAULT_STATE.players),
+          selectedCategories: Array.isArray(parsed.selectedCategories)
+            ? parsed.selectedCategories
+            : DICTIONARY.map(c => c.id),
+          usedWords: Array.isArray(parsed.usedWords) ? parsed.usedWords : [],
+          customDeck: parsed.customDeck && Array.isArray(parsed.customDeck.items)
+            ? parsed.customDeck
+            : { name: "Нашето", items: [] }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    // Web Audio API
+    let audioCtx = null;
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playChime(type) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const freqs = type === "warning30" ? [660, 880] : [523.25, 440, 392];
+      freqs.forEach((f, idx) => {
+        const offset = idx * 0.22;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type === "warning30" ? "triangle" : "sawtooth";
+        osc.frequency.setValueAtTime(f, now + offset);
+        gain.gain.setValueAtTime(0.001, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.3);
+      });
+    }
+
+    // URL Hash Sharing (#deck=...)
+    function encodeDeckToHash(deck) {
+      const payload = JSON.stringify({ n: deck.name || "Тесте", w: deck.items });
+      const bytes = new TextEncoder().encode(payload);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return "#deck=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function tryImportDeckFromHash() {
+      const hash = window.location.hash || "";
+      if (!hash.startsWith("#deck=")) return;
+      try {
+        let b64 = hash.slice(6).replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        const data = JSON.parse(new TextDecoder().decode(bytes));
+        if (data && Array.isArray(data.w) && data.w.length > 0) {
+          const cleaned = data.w
+            .filter(x => x && typeof x.word === "string" && x.word.trim())
+            .map(x => ({
+              word: x.word.trim(),
+              hint: ((x.hint || "").trim().split(/\s+/)[0]) || "Шега"
+            }));
+          if (cleaned.length > 0) {
+            state.customDeck = {
+              name: ((data.n || "Тесте").trim().split(/\s+/)[0]) || "Тесте",
+              items: cleaned
+            };
+            if (!state.selectedCategories.includes("custom")) state.selectedCategories.push("custom");
+            saveState();
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            setTimeout(() => showToast(`Импортирано тесте „${state.customDeck.name}“ (${cleaned.length} думи)`), 200);
+          }
+        }
+      } catch {
+        showToast("Невалиден линк за тесте.");
+      }
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getAllCategories() {
+      const cats = [...DICTIONARY];
+      if (state.customDeck.items.length > 0) {
+        cats.push({
+          id: "custom",
+          name: (state.customDeck.name || "Тесте").split(/\s+/)[0],
+          group: "custom",
+          items: state.customDeck.items
+        });
+      }
+      return cats;
+    }
+
+    function clampImposters() {
+      const maxImp = Math.max(1, Math.floor(state.players.length / 2));
+      if (state.imposterCount > maxImp) state.imposterCount = maxImp;
+      if (state.imposterCount < 1) state.imposterCount = 1;
+    }
+
+    function renderSetup() {
+      clampImposters();
+
+      const list = document.getElementById("playerList");
+      list.innerHTML = "";
+      state.players.forEach((p, idx) => {
+        const item = document.createElement("div");
+        item.className = "player-item";
+        item.innerHTML = `
+          <span class="player-num">${idx + 1}</span>
+          <input class="player-edit" type="text" value="${escapeHtml(p.name)}" maxlength="22" />
+          <span class="player-pts">${p.score}т</span>
+          <button class="x-btn" ${state.players.length <= 3 ? "disabled" : ""}>✕</button>
+        `;
+        item.querySelector("input").addEventListener("change", e => {
+          p.name = e.target.value.trim() || `Играч ${idx + 1}`;
+          e.target.value = p.name;
+          saveState();
+        });
+        item.querySelector(".x-btn").addEventListener("click", () => {
+          if (state.players.length <= 3) return;
+          state.players.splice(idx, 1);
+          saveState();
+          renderSetup();
+        });
+        list.appendChild(item);
+      });
+
+      const n = state.players.length;
+      document.getElementById("playerCountLabel").textContent = n;
+      document.getElementById("btnAddPlayer").disabled = n >= 15;
+
+      const imp = state.imposterCount;
+      const civ = n - imp;
+      const maxImp = Math.max(1, Math.floor(n / 2));
+      document.getElementById("imposterCountVal").textContent = imp;
+      document.getElementById("maxImposterHint").textContent = `макс ${maxImp}`;
+      document.getElementById("btnImpMinus").disabled = imp <= 1;
+      document.getElementById("btnImpPlus").disabled = imp >= maxImp;
+
+      const ratioBadge = document.getElementById("ratioBadge");
+      ratioBadge.textContent = `${imp} Импостър${imp > 1 ? "а" : ""} · ${civ} Цивилни`;
+      ratioBadge.className = imp >= civ ? "tag warn" : "tag ok";
+
+      document.getElementById("timerValLabel").textContent =
+        state.timerMinutes === 0 ? "∞" : `${state.timerMinutes} мин`;
+      document.getElementById("btnTimerMinus").disabled = state.timerMinutes <= 0;
+      document.getElementById("btnTimerPlus").disabled = state.timerMinutes >= 10;
+
+      document.getElementById("toggleImposterHint").checked = state.imposterHintEnabled;
+      document.getElementById("toggleBlindMode").checked = state.blindMode;
+      document.getElementById("toggleBlindMode").disabled = state.imposterHintEnabled;
+
+      renderCategories();
+    }
+
+    function renderCategories() {
+      const modernGrid = document.getElementById("catGridModern");
+      const classicGrid = document.getElementById("catGridClassic");
+      const customGrid = document.getElementById("catGridCustom");
+      const customWrap = document.getElementById("customCatWrapper");
+
+      modernGrid.innerHTML = "";
+      classicGrid.innerHTML = "";
+      customGrid.innerHTML = "";
+
+      let totalSelected = 0;
+      let totalRemaining = 0;
+
+      getAllCategories().forEach(cat => {
+        const isSelected = state.selectedCategories.includes(cat.id);
+        const remaining = cat.items.filter(i => !state.usedWords.includes(i.word)).length;
+        if (isSelected) {
+          totalSelected += cat.items.length;
+          totalRemaining += remaining;
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-btn ${isSelected ? "selected" : ""}`;
+        btn.innerHTML = `
+          <span class="cat-name">${escapeHtml(cat.name)}</span>
+          <span class="cat-count">${remaining}/${cat.items.length}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (isSelected) state.selectedCategories = state.selectedCategories.filter(id => id !== cat.id);
+          else state.selectedCategories.push(cat.id);
+          saveState();
+          renderCategories();
+        });
+
+        if (cat.group === "modern") modernGrid.appendChild(btn);
+        else if (cat.group === "classic") classicGrid.appendChild(btn);
+        else customGrid.appendChild(btn);
+      });
+
+      customWrap.style.display = state.customDeck.items.length > 0 ? "block" : "none";
+      const badge = document.getElementById("poolStatsBadge");
+      badge.textContent = `${totalRemaining} / ${totalSelected} думи`;
+      badge.className = totalSelected > 0 ? "tag ok" : "tag bad";
+      document.getElementById("btnStartGame").disabled = totalSelected === 0 || state.players.length < 3;
+    }
+
+    function drawWordFromActivePool() {
+      const allCats = getAllCategories().filter(c => state.selectedCategories.includes(c.id));
+      const pool = [];
+      allCats.forEach(c => {
+        c.items.forEach(item => {
+          pool.push({
+            categoryId: c.id,
+            categoryName: c.name,
+            word: item.word,
+            hint: item.hint || "Жокер"
+          });
+        });
+      });
+      if (pool.length === 0) return null;
+
+      let available = pool.filter(e => !state.usedWords.includes(e.word));
+      if (available.length === 0) {
+        const activeSet = new Set(pool.map(p => p.word));
+        state.usedWords = state.usedWords.filter(w => !activeSet.has(w));
+        available = pool;
+        showToast("Всички думи бяха изиграни — пулът се рестартира.");
+      }
+
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      state.usedWords.push(chosen.word);
+      saveState();
+      return chosen;
+    }
+
+    function assignImposters() {
+      return [...state.players].sort(() => Math.random() - 0.5).slice(0, state.imposterCount).map(p => p.id);
+    }
+
+    function startNewRound() {
+      ensureAudioCtx();
+      const wordObj = drawWordFromActivePool();
+      if (!wordObj) return;
+
+      round = {
+        active: true,
+        wordObj,
+        imposterIds: assignImposters(),
+        revealIndex: 0,
+        hasPeekedCurrent: false,
+        starterId: null,
+        turnOrder: [],
+        timerRemaining: state.timerMinutes * 60,
+        timerTotal: state.timerMinutes * 60,
+        timerInterval: null,
+        timerPaused: false,
+        warned30: false,
+        warned0: false,
+        voteMode: round.voteMode || "consensus",
+        ballotIndex: 0,
+        ballotVotes: {},
+        selectedSuspectId: null,
+        runoffIds: null
+      };
+
+      showScreen("screenReveal");
+      renderRevealStep();
+    }
+
+    function renderRevealStep() {
+      const player = state.players[round.revealIndex];
+      document.getElementById("revealRoundCategory").textContent = round.wordObj.categoryName;
+      document.getElementById("revealPlayerName").textContent = player.name;
+
+      document.getElementById("revealDots").innerHTML = state.players.map((_, idx) => {
+        const cls = idx < round.revealIndex ? "done" : (idx === round.revealIndex ? "now" : "");
+        return `<span class="dot ${cls}"></span>`;
+      }).join("");
+
+      hideRoleCard();
+      const nextBtn = document.getElementById("btnNextReveal");
+      nextBtn.style.display = round.hasPeekedCurrent ? "inline-flex" : "none";
+      nextBtn.textContent = round.revealIndex === state.players.length - 1
+        ? "Започни дискусията →"
+        : "Следващ играч →";
+    }
+
+    function showRoleCard() {
+      const player = state.players[round.revealIndex];
+      const isImposter = round.imposterIds.includes(player.id);
+      const card = document.getElementById("roleCard");
+      const hiddenEl = document.getElementById("roleHiddenState");
+      const visibleEl = document.getElementById("roleVisibleState");
+
+      round.hasPeekedCurrent = true;
+      document.getElementById("btnNextReveal").style.display = "inline-flex";
+      hiddenEl.style.display = "none";
+      visibleEl.style.display = "flex";
+      visibleEl.style.flexDirection = "column";
+      visibleEl.style.alignItems = "center";
+      visibleEl.style.gap = "10px";
+
+      if (isImposter) {
+        card.className = "role-box is-imp";
+        const fellows = state.players
+          .filter(p => p.id !== player.id && round.imposterIds.includes(p.id))
+          .map(p => p.name);
+
+        let clue = "";
+        if (state.imposterHintEnabled) {
+          clue = `<div class="muted">Категория: <strong>${escapeHtml(round.wordObj.categoryName)}</strong></div>
+                  <div class="hint-pill">Жокер: ${escapeHtml(round.wordObj.hint)}</div>`;
+        } else if (state.blindMode) {
+          clue = `<div class="hint-pill">Сляп режим</div>`;
+        } else {
+          clue = `<div class="hint-pill">Категория: ${escapeHtml(round.wordObj.categoryName)}</div>`;
+        }
+
+        const fellowHtml = fellows.length
+          ? `<div class="muted" style="color:#fca5a5;">Съотборник: <strong>${escapeHtml(fellows.join(", "))}</strong></div>`
+          : "";
+
+        visibleEl.innerHTML = `
+          <div style="font-size:24px; font-weight:900; color:#fca5a5;">ИМПОСТЪР</div>
+          ${clue}
+          ${fellowHtml}
+        `;
+      } else {
+        card.className = "role-box is-civ";
+        visibleEl.innerHTML = `
+          <div style="font-size:13px; font-weight:700; color:#6ee7b7; letter-spacing:0.06em;">ЦИВИЛЕН</div>
+          <div class="word-display">${escapeHtml(round.wordObj.word)}</div>
+          <div class="muted">${escapeHtml(round.wordObj.categoryName)}</div>
+        `;
+      }
+    }
+
+    function hideRoleCard() {
+      document.getElementById("roleCard").className = "role-box";
+      document.getElementById("roleHiddenState").style.display = "block";
+      document.getElementById("roleVisibleState").style.display = "none";
+    }
+
+    function startDiscussionPhase() {
+      const startIdx = Math.floor(Math.random() * state.players.length);
+      const ordered = [...state.players.slice(startIdx), ...state.players.slice(0, startIdx)];
+      round.starterId = ordered[0].id;
+      round.turnOrder = ordered;
+
+      document.getElementById("discCategoryPill").textContent = round.wordObj.categoryName;
+      document.getElementById("starterPlayerName").textContent = ordered[0].name;
+      document.getElementById("turnOrderChips").innerHTML = ordered
+        .map((p, i) => `<span class="order-pill ${i === 0 ? "first" : ""}">${i + 1}. ${escapeHtml(p.name)}</span>`)
+        .join("");
+
+      showScreen("screenDiscussion");
+      startDiscussionTimer();
+    }
+
+    function startDiscussionTimer() {
+      clearInterval(round.timerInterval);
+      const display = document.getElementById("timerDisplay");
+      const bar = document.getElementById("timerBarFill");
+      const btnToggle = document.getElementById("btnTimerToggle");
+      const btnAdd30 = document.getElementById("btnTimerAdd30");
+
+      if (state.timerMinutes === 0) {
+        display.textContent = "∞";
+        display.className = "timer-num";
+        bar.style.width = "100%";
+        btnToggle.style.display = "none";
+        btnAdd30.style.display = "none";
+        return;
+      }
+
+      btnToggle.style.display = "inline-flex";
+      btnAdd30.style.display = "inline-flex";
+      round.timerPaused = false;
+      btnToggle.textContent = "Пауза";
+      updateTimerUI();
+
+      round.timerInterval = setInterval(() => {
+        if (round.timerPaused) return;
+        if (round.timerRemaining > 0) {
+          round.timerRemaining--;
+          if (round.timerRemaining === 30 && !round.warned30) {
+            round.warned30 = true;
+            playChime("warning30");
+            showToast("Остават 30 секунди");
+          }
+          if (round.timerRemaining === 0 && !round.warned0) {
+            round.warned0 = true;
+            playChime("zero");
+            showToast("Времето изтече");
+          }
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      const bar = document.getElementById("timerBarFill");
+      const m = Math.floor(round.timerRemaining / 60);
+      const s = round.timerRemaining % 60;
+      display.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      bar.style.width = `${round.timerTotal > 0 ? Math.max(0, (round.timerRemaining / round.timerTotal) * 100) : 0}%`;
+
+      if (round.timerRemaining === 0) {
+        display.className = "timer-num zero";
+        bar.style.background = "var(--danger)";
+      } else if (round.timerRemaining <= 30) {
+        display.className = "timer-num warn";
+        bar.style.background = "var(--warn)";
+      } else {
+        display.className = "timer-num";
+        bar.style.background = "var(--accent)";
+      }
+    }
+
+    function enterVotingPhase() {
+      clearInterval(round.timerInterval);
+      round.selectedSuspectId = null;
+      round.ballotIndex = 0;
+      round.ballotVotes = {};
+      round.runoffIds = null;
+      showScreen("screenVoting");
+      renderVotingUI();
+    }
+
+    function renderVotingUI() {
+      const isBallot = round.voteMode === "ballot";
+      document.getElementById("btnVoteModeBallot").className = `btn btn-sm ${isBallot ? "btn-primary" : "btn-muted"}`;
+      document.getElementById("btnVoteModeConsensus").className = `btn btn-sm ${!isBallot ? "btn-primary" : "btn-muted"}`;
+
+      const banner = document.getElementById("votingStatusBanner");
+      const confirmBtn = document.getElementById("btnConfirmVote");
+      const candidates = round.runoffIds
+        ? state.players.filter(p => round.runoffIds.includes(p.id))
+        : state.players;
+
+      if (isBallot) {
+        const voter = state.players[round.ballotIndex];
+        banner.textContent = round.runoffIds
+          ? `Балотаж — Гласува ${voter.name} (${round.ballotIndex + 1}/${state.players.length})`
+          : `Гласува ${voter.name} (${round.ballotIndex + 1}/${state.players.length})`;
+        confirmBtn.textContent = round.ballotIndex === state.players.length - 1 ? "Преброй гласовете" : "Запиши гласа →";
+      } else {
+        banner.textContent = "Изберете заподозрения";
+        confirmBtn.textContent = "Обвини избрания";
+      }
+
+      const grid = document.getElementById("voteGrid");
+      grid.innerHTML = "";
+      candidates.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `vote-btn ${round.selectedSuspectId === p.id ? "selected" : ""}`;
+        btn.textContent = p.name;
+        btn.addEventListener("click", () => {
+          round.selectedSuspectId = p.id;
+          renderVotingUI();
+        });
+        grid.appendChild(btn);
+      });
+
+      confirmBtn.disabled = !round.selectedSuspectId;
+    }
+
+    function handleVoteConfirm() {
+      if (!round.selectedSuspectId) return;
+      if (round.voteMode === "consensus") {
+        resolveSuspect(round.selectedSuspectId);
+        return;
+      }
+
+      round.ballotVotes[round.selectedSuspectId] = (round.ballotVotes[round.selectedSuspectId] || 0) + 1;
+      round.selectedSuspectId = null;
+
+      if (round.ballotIndex < state.players.length - 1) {
+        round.ballotIndex++;
+        renderVotingUI();
+        return;
+      }
+
+      let max = 0;
+      Object.values(round.ballotVotes).forEach(v => { if (v > max) max = v; });
+      const topIds = Object.keys(round.ballotVotes).filter(id => round.ballotVotes[id] === max);
+
+      if (topIds.length > 1) {
+        showToast("Равенство — балотаж!");
+        round.runoffIds = topIds;
+        round.ballotIndex = 0;
+        round.ballotVotes = {};
+        renderVotingUI();
+        return;
+      }
+
+      resolveSuspect(topIds[0]);
+    }
+
+    function resolveSuspect(suspectId) {
+      const isImposterCaught = round.imposterIds.includes(suspectId);
+      showScreen("screenResult");
+
+      if (isImposterCaught) {
+        const caught = state.players.find(p => p.id === suspectId);
+        document.getElementById("lastChanceCard").style.display = "block";
+        document.getElementById("roundSummaryCard").style.display = "none";
+        document.getElementById("lastChanceInput").value = "";
+        document.getElementById("lastChanceDesc").textContent =
+          `${caught.name} е разкрит! Има един последен опит да познае думата:`;
+
+        const cat = getAllCategories().find(c => c.id === round.wordObj.categoryId);
+        const distractors = (cat ? cat.items : [])
+          .map(i => i.word)
+          .filter(w => w !== round.wordObj.word)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 5);
+        const options = [round.wordObj.word, ...distractors].sort(() => Math.random() - 0.5);
+
+        const optGrid = document.getElementById("lastChanceOptions");
+        optGrid.innerHTML = "";
+        options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "guess-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => evaluateLastChance(opt));
+          optGrid.appendChild(btn);
+        });
+      } else {
+        const accused = state.players.find(p => p.id === suspectId);
+        finalizeRound("imposters_survive", `${accused.name} беше невинен.`);
+      }
+    }
+
+    function evaluateLastChance(guessText) {
+      const norm = s => s.trim().toLowerCase().replace(/\s+/g, " ");
+      if (norm(guessText) === norm(round.wordObj.word)) {
+        finalizeRound("imposter_steal", "Импостърът позна думата в последния момент.");
+      } else {
+        finalizeRound("civilians_win", `Импостърът опита „${guessText}“ и сгреши.`);
+      }
+    }
+
+    function finalizeRound(outcome, subline) {
+      document.getElementById("lastChanceCard").style.display = "none";
+      document.getElementById("roundSummaryCard").style.display = "block";
+
+      const deltas = {};
+      state.players.forEach(p => { deltas[p.id] = 0; });
+
+      if (outcome === "civilians_win") {
+        state.players.forEach(p => { if (!round.imposterIds.includes(p.id)) { p.score += 2; deltas[p.id] = 2; } });
+        document.getElementById("resultHeadline").textContent = "Цивилните победиха";
+      } else if (outcome === "imposter_steal") {
+        state.players.forEach(p => { if (round.imposterIds.includes(p.id)) { p.score += 2; deltas[p.id] = 2; } });
+        document.getElementById("resultHeadline").textContent = "Импостърът открадна победата";
+      } else {
+        state.players.forEach(p => { if (round.imposterIds.includes(p.id)) { p.score += 3; deltas[p.id] = 3; } });
+        document.getElementById("resultHeadline").textContent = "Импостърите оцеляха";
+      }
+
+      saveState();
+      document.getElementById("resultSubline").textContent = subline;
+      document.getElementById("revealFinalWord").textContent = round.wordObj.word;
+      document.getElementById("revealFinalHint").textContent = round.wordObj.hint;
+      document.getElementById("revealFinalImposters").textContent = state.players
+        .filter(p => round.imposterIds.includes(p.id))
+        .map(p => p.name)
+        .join(", ");
+
+      const sorted = [...state.players].sort((a, b) => b.score - a.score);
+      document.getElementById("roundPointsList").innerHTML = sorted.map((p, idx) => `
+        <div class="score-row">
+          <span>${idx + 1}. ${escapeHtml(p.name)}</span>
+          <span>${deltas[p.id] > 0 ? `<span class="tag ok" style="margin-right:6px;">+${deltas[p.id]}</span>` : ""}<strong>${p.score}т</strong></span>
+        </div>
+      `).join("");
+    }
+
+    function renderCustomDeckModal() {
+      document.getElementById("customDeckNameInput").value = state.customDeck.name || "";
+      const list = document.getElementById("customWordsList");
+      if (state.customDeck.items.length === 0) {
+        list.innerHTML = `<div class="muted" style="text-align:center; padding:12px;">Няма добавени думи.</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      state.customDeck.items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "score-row";
+        row.innerHTML = `
+          <span><strong>${escapeHtml(item.word)}</strong> <span class="muted">· ${escapeHtml(item.hint)}</span></span>
+          <button class="x-btn">✕</button>
+        `;
+        row.querySelector(".x-btn").addEventListener("click", () => {
+          state.customDeck.items.splice(idx, 1);
+          saveState();
+          renderCustomDeckModal();
+          renderCategories();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function renderLeaderboardModal() {
+      const sorted = [...state.players].sort((a, b) => b.score - a.score);
+      document.getElementById("leaderboardModalList").innerHTML = sorted.map((p, idx) => `
+        <div class="score-row">
+          <span>${idx + 1}. ${escapeHtml(p.name)}</span>
+          <strong>${p.score}т</strong>
+        </div>
+      `).join("");
+      const totalDict = DICTIONARY.reduce((acc, c) => acc + c.items.length, 0);
+      document.getElementById("usedWordsStats").textContent = `Изиграни думи: ${state.usedWords.length} от ${totalDict}`;
+    }
+
+    function bindEvents() {
+      const addPlayer = () => {
+        if (state.players.length >= 15) return;
+        const input = document.getElementById("newPlayerInput");
+        const name = input.value.trim() || `Играч ${state.players.length + 1}`;
+        state.players.push({ id: "p" + Date.now() + Math.random().toString(36).slice(2, 5), name, score: 0 });
+        input.value = "";
+        saveState();
+        renderSetup();
+      };
+      document.getElementById("btnAddPlayer").addEventListener("click", addPlayer);
+      document.getElementById("newPlayerInput").addEventListener("keydown", e => { if (e.key === "Enter") addPlayer(); });
+
+      document.getElementById("btnImpMinus").addEventListener("click", () => {
+        state.imposterCount = Math.max(1, state.imposterCount - 1);
+        saveState();
+        renderSetup();
+      });
+      document.getElementById("btnImpPlus").addEventListener("click", () => {
+        state.imposterCount = Math.min(Math.max(1, Math.floor(state.players.length / 2)), state.imposterCount + 1);
+        saveState();
+        renderSetup();
+      });
+
+      document.getElementById("btnTimerMinus").addEventListener("click", () => {
+        state.timerMinutes = Math.max(0, state.timerMinutes - 1);
+        saveState();
+        renderSetup();
+      });
+      document.getElementById("btnTimerPlus").addEventListener("click", () => {
+        state.timerMinutes = Math.min(10, state.timerMinutes + 1);
+        saveState();
+        renderSetup();
+      });
+
+      document.getElementById("toggleImposterHint").addEventListener("change", e => {
+        state.imposterHintEnabled = e.target.checked;
+        saveState();
+        renderSetup();
+      });
+      document.getElementById("toggleBlindMode").addEventListener("change", e => {
+        state.blindMode = e.target.checked;
+        saveState();
+        renderSetup();
+      });
+
+      document.getElementById("btnCatAll").addEventListener("click", () => {
+        state.selectedCategories = getAllCategories().map(c => c.id);
+        saveState();
+        renderCategories();
+      });
+      document.getElementById("btnCatClassic").addEventListener("click", () => {
+        state.selectedCategories = DICTIONARY.filter(c => c.group === "classic").map(c => c.id);
+        saveState();
+        renderCategories();
+      });
+      document.getElementById("btnCatModern").addEventListener("click", () => {
+        state.selectedCategories = DICTIONARY.filter(c => c.group === "modern").map(c => c.id);
+        saveState();
+        renderCategories();
+      });
+      document.getElementById("btnCatNone").addEventListener("click", () => {
+        state.selectedCategories = [];
+        saveState();
+        renderCategories();
+      });
+
+      document.getElementById("btnStartGame").addEventListener("click", startNewRound);
+
+      const holdBtn = document.getElementById("btnHoldReveal");
+      const startHold = e => { e.preventDefault(); holdBtn.classList.add("holding"); showRoleCard(); };
+      const endHold = () => { holdBtn.classList.remove("holding"); hideRoleCard(); };
+      holdBtn.addEventListener("pointerdown", startHold);
+      holdBtn.addEventListener("pointerup", endHold);
+      holdBtn.addEventListener("pointerleave", endHold);
+      holdBtn.addEventListener("pointercancel", endHold);
+      holdBtn.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) startHold(e); });
+      holdBtn.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") endHold(); });
+
+      document.getElementById("btnNextReveal").addEventListener("click", () => {
+        if (round.revealIndex < state.players.length - 1) {
+          round.revealIndex++;
+          round.hasPeekedCurrent = false;
+          renderRevealStep();
+        } else {
+          startDiscussionPhase();
+        }
+      });
+
+      document.getElementById("btnRerollWord").addEventListener("click", () => {
+        const w = drawWordFromActivePool();
+        if (!w) return;
+        round.wordObj = w;
+        round.imposterIds = assignImposters();
+        round.revealIndex = 0;
+        round.hasPeekedCurrent = false;
+        renderRevealStep();
+        showToast("Думата е сменена");
+      });
+
+      document.getElementById("btnTimerToggle").addEventListener("click", () => {
+        round.timerPaused = !round.timerPaused;
+        document.getElementById("btnTimerToggle").textContent = round.timerPaused ? "Продължи" : "Пауза";
+      });
+      document.getElementById("btnTimerAdd30").addEventListener("click", () => {
+        round.timerRemaining += 30;
+        round.timerTotal = Math.max(round.timerTotal, round.timerRemaining);
+        if (round.timerRemaining > 30) round.warned30 = false;
+        if (round.timerRemaining > 0) round.warned0 = false;
+        updateTimerUI();
+      });
+      document.getElementById("btnGoToVote").addEventListener("click", enterVotingPhase);
+
+      document.getElementById("btnVoteModeBallot").addEventListener("click", () => {
+        round.voteMode = "ballot";
+        round.ballotIndex = 0;
+        round.ballotVotes = {};
+        round.selectedSuspectId = null;
+        renderVotingUI();
+      });
+      document.getElementById("btnVoteModeConsensus").addEventListener("click", () => {
+        round.voteMode = "consensus";
+        round.selectedSuspectId = null;
+        renderVotingUI();
+      });
+      document.getElementById("btnConfirmVote").addEventListener("click", handleVoteConfirm);
+
+      document.getElementById("btnSubmitLastChance").addEventListener("click", () => {
+        const val = document.getElementById("lastChanceInput").value.trim();
+        if (val) evaluateLastChance(val);
+      });
+      document.getElementById("btnPlayAgain").addEventListener("click", startNewRound);
+      document.getElementById("btnBackToSetup").addEventListener("click", () => {
+        renderSetup();
+        showScreen("screenSetup");
+      });
+
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => document.getElementById(btn.getAttribute("data-close")).classList.remove("open"));
+      });
+      document.querySelectorAll(".modal-bg").forEach(bd => {
+        bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+      });
+
+      document.getElementById("btnLeaderboard").addEventListener("click", () => {
+        renderLeaderboardModal();
+        document.getElementById("modalLeaderboard").classList.add("open");
+      });
+      document.getElementById("btnResetScores").addEventListener("click", () => {
+        state.players.forEach(p => { p.score = 0; });
+        saveState();
+        renderLeaderboardModal();
+        renderSetup();
+        showToast("Точките са нулирани");
+      });
+      document.getElementById("btnResetUsedWords").addEventListener("click", () => {
+        state.usedWords = [];
+        saveState();
+        renderLeaderboardModal();
+        renderCategories();
+        showToast("Историята на думите е нулирана");
+      });
+
+      document.getElementById("btnCustomDeck").addEventListener("click", () => {
+        renderCustomDeckModal();
+        document.getElementById("modalCustomDeck").classList.add("open");
+      });
+      document.getElementById("customDeckNameInput").addEventListener("change", e => {
+        state.customDeck.name = (e.target.value.trim().split(/\s+/)[0]) || "Тесте";
+        e.target.value = state.customDeck.name;
+        saveState();
+        renderCategories();
+      });
+      document.getElementById("btnAddCustomWord").addEventListener("click", () => {
+        const w = document.getElementById("customWordInput").value.trim();
+        const rawHint = document.getElementById("customHintInput").value.trim();
+        const h = (rawHint.split(/\s+/)[0]) || "Шега";
+        if (!w) return;
+        state.customDeck.items.push({ word: w, hint: h });
+        if (!state.selectedCategories.includes("custom")) state.selectedCategories.push("custom");
+        document.getElementById("customWordInput").value = "";
+        document.getElementById("customHintInput").value = "";
+        saveState();
+        renderCustomDeckModal();
+        renderCategories();
+      });
+      document.getElementById("btnShareDeckLink").addEventListener("click", async () => {
+        if (state.customDeck.items.length === 0) {
+          showToast("Добавете поне 1 дума");
+          return;
+        }
+        const url = window.location.origin + window.location.pathname + encodeDeckToHash(state.customDeck);
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("Линкът е копиран");
+        } catch {
+          prompt("Копирайте линка:", url);
+        }
+      });
+      document.getElementById("btnClearCustomDeck").addEventListener("click", () => {
+        state.customDeck.items = [];
+        state.selectedCategories = state.selectedCategories.filter(id => id !== "custom");
+        saveState();
+        renderCustomDeckModal();
+        renderCategories();
+      });
+    }
+
+    tryImportDeckFromHash();
+    bindEvents();
+    renderSetup();
+  </script>
+</body>
+</html>
